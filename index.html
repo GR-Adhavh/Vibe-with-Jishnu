@@ -706,13 +706,20 @@ const songAnimations = {
 const playlists = {
     list1: ["Anugundu Abhishek.mp3", "DSK on the move.mp3", "Hyper Harishankar.mp3", "Intermission.mp3", "Jishnu Anthem Reprise.mp3", "The fight.mp3", "King in the Universe.mp3", "King vs Harold.mp3", "LOT-III teaser concert.mp3", "LOT-III Theme.mp3", "Saavachuruven unna.mp3", "Sivagasi's Daaha.mp3", "Sivagasis Daaha x Saavachuruven unna.mp3", "The namechange.mp3", "Vadakku Sadhuram il Jishnu.mp3", "Flute anthem.mp3","Jishnu the flashback.mp3"],
     list4: ["Item number 1.mp3", "Saavadi Saravedi.mp3"],
-    list2: ["Jishnu Anthem.mp3", "Jishnu anthem Thalapathy Vijay vocal.mp3", "Jishnu Anthem slowed and reverbed.mp3", "Jishnu Anthem Karoke.mp3"],
+    list2: [
+    "Jishnu Anthem.mp3",
+    "Jishnu anthem Thalapathy Vijay vocal.mp3",
+    "Jishnu Anthem slowed and reverbed.mp3",
+    "Jishnu Anthem Karoke.mp3",
+    "osomog.mp3"
+],
     list3: ["Harishankar ku irukka.mp3", "Happy Birthday Megharajan.mp3", "Bomb.mp3", "Sanjai.mp3","Kavin Wedding.mp3"]
 };
 
 // --- UNIVERSAL MAPPING FUNCTION ---
 function simplifyDisplayName(displayName) {
     let clean = displayName.toLowerCase();
+    if (clean.includes("osomog")) return "OneSunOneMoonXJishnuAnthem";
     if (clean.includes("abhishek")) return "AnugunduAbhishek";
     if (clean.includes("flashback")) return "Jishnutheflashback";
     if (clean.includes("dsk")) return "DSKOnTheMove";
@@ -848,6 +855,7 @@ for (let id in playlists) {
         let displayName = fileName;
         if (['list1', 'list4'].includes(id) && !displayName.includes("(LOT-III)")) displayName += "(LOT-III)";
         if (fileName === "Bomb") displayName = "Bomb (Endhu 1cm)";
+        if (fileName === "osomog") displayName = "One sun One moon X Jishnu Anthem";
         if (fileName === "Sanjai") displayName = "Sanjai's room (Endhu 1cm)";
         if (fileName === "Harishankar ku irukka") displayName = "Harishankar ku irukka?";
 
@@ -885,7 +893,7 @@ function playSongByName(listId, filename) {
 
     let fileNameClean = filename.replace(".mp3","");
     let disp = fileNameClean;
-
+    if (fileNameClean === "osomog") disp = "One sun One moon X Jishnu Anthem";
     if (['list1', 'list4'].includes(listId) && !disp.includes("(LOT-III)")) disp += "(LOT-III)";
     if (fileNameClean === "Bomb") disp = "Bomb (Endhu 1cm)";
     if (fileNameClean === "Sanjai") disp = "Sanjai's room (Endhu 1cm)";
